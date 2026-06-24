@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil | MuBo</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="icon" type="image/png" href="favicon1.png">
+</head>
+<body>
+    
+    <div id="perfil-pantalla-carga">
+        <div class="perfil-loader-wrapper">
+            <div class="marquee-container" style="position: relative; top: auto; bottom: auto;">
+                <div class="marquee-track">
+                    <div class="marquee-content">
+                        <p class="m-item c1">MUBO</p>
+                        <p class="m-item c2">MUBO</p>
+                        <p class="m-item c3">MUBO</p>
+                        <p class="m-item c4">MUBO</p>
+                        <p class="m-item c5">MUBO</p>
+                        <p class="m-item c6">MUBO</p>
+                        <p class="m-item c7">MUBO</p>
+                    </div>
+                    <div class="marquee-content">
+                        <p class="m-item c1">MUBO</p>
+                        <p class="m-item c2">MUBO</p>
+                        <p class="m-item c3">MUBO</p>
+                        <p class="m-item c4">MUBO</p>
+                        <p class="m-item c5">MUBO</p>
+                        <p class="m-item c6">MUBO</p>
+                        <p class="m-item c7">MUBO</p>
+                    </div>
+                </div>
+            </div>
+            <p class="perfil-loader-texto" style="text-align: center; width: 100%;">Cargando...</p>
+        </div>
+    </div>
+    
+    <nav class="navbar">
+        <a href="inicio.html" style="text-decoration: none;">
+            <h1 id="navbar-logo-mubo" class="mubo-titulo c7" style="margin: 0;">MUBO</h1>
+        </a>
+        <a href="inicio.html" class="btn-perfil">VOLVER AL INICIO</a>
+    </nav>
+
+    <main class="perfil-container">
+        <section class="perfil-header">
+            <div class="perfil-header-container">
+                <div class="perfil-foto-wrapper">
+                    <img id="perfil-img" src="assets/default-avatar.png" alt="Foto de perfil">
+                    
+                    <div id="edit-foto-container" class="oculto">
+                        <label for="input-foto" class="btn-subir-foto">Elegir nueva foto</label>
+                        <input type="file" id="input-foto" accept="image/png, image/jpeg, image/webp" class="oculto">
+                        <p id="foto-error" style="color: #ff48d0; font-size: 0.85rem; margin-top: 5px; display: none;">Selecciona una imagen de máximo 2 mb.</p>
+                    </div>
+                </div> 
+                
+                <div class="perfil-info-wrapper">
+                    <h2 id="perfil-username" class="mubo-titulo c1">@cargando...</h2>
+                    
+                    <div id="vista-datos">
+                        <p id="perfil-descripcion">Sin descripción todavía.</p>
+                        
+                        <p id="perfil-seguidores" style="color: var(--mubo-cyan); font-family: 'Anton', sans-serif; font-size: 1.2rem; margin: 10px 0;">0 Seguidores</p>
+
+                        <div class="perfil-acciones">
+                            <button id="btn-editar-perfil" class="btn-perfil">EDITAR MI PERFIL</button>
+                            <button id="btn-subir-musica" class="btn-perfil" style="background-color: #00ffce;">SUBIR CANCIÓN / ÁLBUM</button>
+                            <button id="btn-seguir-perfil" class="btn-perfil oculto" style="background-color: var(--mubo-magenta); color: #000;">SEGUIR ARTISTA</button>
+                        </div>
+                    </div>
+
+                    <div id="vista-edicion" class="oculto">
+                        <textarea id="input-descripcion" maxlength="300" placeholder="Escribe algo sobre ti... (Máx. 300 caracteres)"></textarea>
+                        <p id="char-count" style="font-size: 0.85rem; color: #ffe600; text-align: right; margin-top: 5px;">0 / 300</p>
+                        <div class="perfil-acciones">
+                            <button id="btn-guardar-perfil" class="btn-perfil" style="background-color: #00ffce;">GUARDAR CAMBIOS</button>
+                            <button id="btn-cancelar-perfil" class="btn-perfil" style="background-color: #ff48d0; color: white;">CANCELAR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="perfil-musica">
+            <!-- TITULO CORREGIDO ABAJO CON FONT-WEIGHT: NORMAL -->
+            <h3 style="color: var(--mubo-blanco); font-family: 'Anton', sans-serif; font-weight: normal; font-size: 1.8rem; margin-bottom: 20px;">Mis Canciones y Álbumes</h3>
+            <div id="contenedor-musica" class="musica-grid">
+                <p class="mensaje-musica">Cargando música...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modal-subir-musica" class="modal-mubo oculto">
+        <div class="modal-contenido">
+            <span id="btn-cerrar-modal" class="cerrar-modal">&times;</span>
+            <h2 class="mubo-titulo c2" style="margin-top: 0;">SUBIR MÚSICA</h2>
+            
+            <div class="selector-tipo-subida">
+                <label>
+                    <input type="radio" name="tipo-subida" value="sencillo" checked> Canción Suelta
+                </label>
+                <label>
+                    <input type="radio" name="tipo-subida" value="album"> Álbum
+                </label>
+            </div>
+
+            <form id="form-subir-musica">
+                <div class="campo-form">
+                    <label id="label-titulo-principal">Título de la Canción:</label>
+                    <input type="text" id="input-titulo-principal" required placeholder="Ej: La bomba">
+                </div>
+
+                <div class="campo-form">
+                    <label>Imagen de Portada:</label>
+                    <input type="file" id="input-portada" accept="image/jpeg, image/png, image/webp" required>
+                </div>
+
+                <div id="seccion-sencillo" class="campo-form">
+                    <label>Archivo MP3 de la canción:</label>
+                    <input type="file" id="input-audio-sencillo" accept="audio/mp3, audio/mpeg">
+                </div>
+
+                <div id="seccion-album" class="oculto">
+                    <label style="font-weight: bold; color: #00ffce;">Canciones del Álbum:</label>
+                    <div id="lista-canciones-album"></div>
+                    <button type="button" id="btn-agregar-cancion-row" class="btn-perfil" style="font-size:0.8rem; padding:5px 10px; background-color:#ffe600; color:#000;">
+                        + Añadir otra canción
+                    </button>
+                </div>
+
+                <p id="upload-error" style="color: #ff48d0; display: none; font-size: 0.9rem; margin: 10px 0;"></p>
+                
+                <button type="submit" id="btn-confirmar-subida" class="btn-perfil" style="width: 100%; margin-top: 20px; background-color: #00ffce;">
+                    PUBLICAR EN MUBO
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mubo-player" id="mubo-player">
+        <div class="player-left">
+            <div class="player-cover-container">
+                <img src="https://via.placeholder.com/60/111111/00ffce?text=M" id="player-cover" alt="Portada">
+            </div>
+            <div class="player-text">
+                <h4 id="player-title">Selecciona una pista</h4>
+                <p id="player-artist">MuBo</p>
+            </div>
+            <button id="btn-like-player" style="background: none; border: none; color: var(--mubo-cyan); cursor: pointer; margin-left: 15px; display: flex; align-items: center;">
+                <span class="material-icons" id="icon-like-player">add</span>
+            </button>
+        </div>
+
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="ctrl-btn" id="btn-prev"><span class="material-icons">skip_previous</span></button>
+                <button class="ctrl-btn play-btn" id="btn-play-pause"><span class="material-icons">play_circle_filled</span></button>
+                <button class="ctrl-btn" id="btn-next"><span class="material-icons">skip_next</span></button>
+            </div>
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <span class="material-icons volume-icon">volume_up</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+        </div>
+
+        <audio id="audio-elemento" src=""></audio>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="perfil.js"></script>
+</body>
+</html>

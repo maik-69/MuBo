@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuBo - Entrar / Registrarse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon1.png">
+</head>
+<body>
+
+    <div class="marquee-container top">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span class="m-item c1">MUBO</span>
+                <span class="m-item c2">MUBO</span>
+                <span class="m-item c3">MUBO</span>
+                <span class="m-item c4">MUBO</span>
+                <span class="m-item c5">MUBO</span>
+                <span class="m-item c6">MUBO</span>
+                <span class="m-item c7">MUBO</span>
+            </div>
+            <div class="marquee-content">
+                <span class="m-item c1">MUBO</span>
+                <span class="m-item c2">MUBO</span>
+                <span class="m-item c3">MUBO</span>
+                <span class="m-item c4">MUBO</span>
+                <span class="m-item c5">MUBO</span>
+                <span class="m-item c6">MUBO</span>
+                <span class="m-item c7">MUBO</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-tabs">
+            <button id="tab-login" class="tab-btn active">Entrar</button>
+            <button id="tab-registro" class="tab-btn">Registrarse</button>
+        </div>
+
+        <form id="form-login" class="auth-form">
+            <div class="input-group">
+                <label>Correo Electrónico</label>
+                <input type="email" id="login-identificador" placeholder="ejemplo@correo.com" required>
+            </div>
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-submit">Ingresar</button>
+        </form>
+
+        <form id="form-registro" class="auth-form oculto">
+            <div class="input-group">
+                <label>Nombre de Usuario</label>
+                <input type="text" id="reg-username" required placeholder="Ej: mendozamusic (sin espacios)">
+            </div>
+            <div class="input-group">
+                <label>Correo Electrónico</label>
+                <input type="email" id="reg-email" required placeholder="correo@gmail.com">
+            </div>
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+            </div>
+            <button type="submit" class="btn-submit">Crear Cuenta</button>
+        </form>
+    </div>
+
+    <div class="marquee-container bottom">
+        <div class="marquee-track reverse">
+            <div class="marquee-content">
+                <span class="m-item c7">MUBO</span>
+                <span class="m-item c6">MUBO</span>
+                <span class="m-item c5">MUBO</span>
+                <span class="m-item c4">MUBO</span>
+                <span class="m-item c3">MUBO</span>
+                <span class="m-item c2">MUBO</span>
+                <span class="m-item c1">MUBO</span>
+            </div>
+            <div class="marquee-content">
+                <span class="m-item c7">MUBO</span>
+                <span class="m-item c6">MUBO</span>
+                <span class="m-item c5">MUBO</span>
+                <span class="m-item c4">MUBO</span>
+                <span class="m-item c3">MUBO</span>
+                <span class="m-item c2">MUBO</span>
+                <span class="m-item c1">MUBO</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

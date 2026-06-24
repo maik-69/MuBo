@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tus Me Gusta | MuBo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon1.png">
+    <style>
+        .likes-hero {
+            background: linear-gradient(180deg, var(--mubo-magenta) 0%, #121212 100%);
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .likes-hero-icon {
+            background: linear-gradient(135deg, #450af5 0%, #c4ef17 100%);
+            width: 120px;
+            height: 120px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        .likes-hero-icon .material-icons {
+            font-size: 64px;
+            color: white;
+        }
+        .tabla-canciones {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .tabla-canciones th {
+            text-align: left;
+            color: #b3b3b3;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid #282828;
+            padding: 10px;
+            font-family: 'Elms Sans Regular', sans-serif;
+        }
+        .tabla-canciones tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        .tabla-canciones td {
+            padding: 12px 10px;
+            vertical-align: middle;
+            border-bottom: 1px solid transparent;
+            font-family: 'Elms Sans Regular', sans-serif;
+        }
+        .fila-cancion img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .btn-tabla {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        .btn-tabla:hover {
+            color: var(--mubo-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1 class="mubo-titulo" onclick="window.location.href='inicio.html'" style="cursor: pointer;">MuBo</h1>
+        </div>
+        <div class="perfil-menu">
+            <a href="inicio.html" class="btn-perfil">VOLVER AL INICIO</a>
+        </div>
+    </header>
+
+    <main class="mubo-contenido" style="padding-top: 20px;">
+        <div class="likes-hero">
+            <div class="likes-hero-icon">
+                <span class="material-icons">favorite</span>
+            </div>
+            <div>
+                <h2 class="mubo-titulo" style="font-size: 3rem; margin: 0 0 5px 0; color: var(--mubo-blanco); letter-spacing: 2px;">TUS ME GUSTA</h2>
+                <p id="total-likes-count" style="color: #e5e5e5; font-size: 1rem; font-family: 'Elms Sans Regular', sans-serif;">0 canciones guardadas</p>
+            </div>
+        </div>
+
+        <section style="background: #121212; padding: 20px; border-radius: 8px;">
+            <table class="tabla-canciones">
+                <thead>
+                    <tr>
+                        <th style="width: 50px; text-align: center;">#</th>
+                        <th style="width: 60px;"></th>
+                        <th>Título</th>
+                        <th>Artista</th>
+                        <th style="width: 80px; text-align: center;"></th>
+                    </tr>
+                </thead>
+                <tbody id="lista-completa-likes">
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div class="mubo-player" id="mubo-player">
+        <div class="player-left">
+            <div class="player-cover-container">
+                <img src="https://via.placeholder.com/60/111111/00ffce?text=M" id="player-cover" alt="Portada">
+            </div>
+            <div class="player-text">
+                <h4 id="player-title" style="font-family: 'Elms Sans Regular', sans-serif;">Selecciona una pista</h4>
+                <p id="player-artist" style="font-family: 'Elms Sans Regular', sans-serif;">MuBo</p>
+            </div>
+            <button id="btn-like-player" style="background: none; border: none; color: var(--mubo-cyan); cursor: pointer; margin-left: 15px; display: flex; align-items: center;">
+                <span class="material-icons" id="icon-like-player">add</span>
+            </button>
+        </div>
+
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="ctrl-btn" id="btn-prev"><span class="material-icons">skip_previous</span></button>
+                <button class="ctrl-btn play-btn" id="btn-play-pause"><span class="material-icons">play_circle_filled</span></button>
+                <button class="ctrl-btn" id="btn-next"><span class="material-icons">skip_next</span></button>
+            </div>
+            <div class="progress-container" style="display:flex; align-items:center; gap:10px; width:100%; margin-top:5px;">
+                <span id="current-time" style="font-size:0.8rem; color:#888; font-family: 'Elms Sans Regular', sans-serif;">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0" style="flex:1;">
+                <span id="total-time" style="font-size:0.8rem; color:#888; font-family: 'Elms Sans Regular', sans-serif;">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right" style="display:flex; align-items:center; gap:5px;">
+            <span class="material-icons volume-icon">volume_up</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" style="width:80px;">
+        </div>
+    </div>
+
+    <audio id="audio-elemento" preload="metadata"></audio>
+
+    <script src="script.js"></script>
+    <script type="module" src="tus-me-gusta.js"></script>
+</body>
+</html>

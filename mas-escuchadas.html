@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canciones Más Escuchadas - MuBo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon1.png">
+</head>
+<body>
+
+    <div class="lava-lamp-fondo">
+        <div class="blob blob-rosa" style="top:20%; left:80%;"></div>
+        <div class="blob blob-magenta" style="top:70%; left:10%;"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1 class="mubo-titulo" style="cursor:pointer;" onclick="window.location.href='inicio.html'">MuBo</h1>
+        </div>
+        <div class="perfil-menu">
+            <a href="inicio.html" class="btn-perfil" style="background:transparent; border: 2px solid var(--mubo-magenta); color:var(--mubo-blanco);">← Volver al Inicio</a>
+        </div>
+    </header>
+
+    <main class="mubo-contenido">
+        <section class="seccion-musica">
+            <h2 class="mubo-titulo" style="background-color: var(--mubo-magenta); color: #000; display: inline-block; padding: 5px 15px;">
+                TENDENCIAS MUBO
+            </h2>
+            <p style="color:#aaa; font-family:'Elms Sans Regular', sans-serif; margin-top:10px; margin-bottom: 30px;">
+                Las canciones más reproducidas por la comunidad musical boliviana en tiempo real.
+            </p>
+            
+            <div class="musica-grid" id="lista-completa-mas-escuchadas">
+                </div>
+        </section>
+    </main>
+
+    <div class="mubo-player" id="mubo-player">
+        <div class="player-left">
+            <div class="player-cover-container">
+                <img src="https://via.placeholder.com/60/111111/00ffce?text=M" id="player-cover" alt="Portada">
+            </div>
+            <div class="player-text">
+                <h4 id="player-title">Selecciona una pista</h4>
+                <p id="player-artist">MuBo</p>
+            </div>
+            <button id="btn-like-player" style="background: none; border: none; color: var(--mubo-cyan); cursor: pointer; margin-left: 15px; display: flex; align-items: center;">
+                <span class="material-icons" id="icon-like-player">add</span>
+            </button>
+        </div>
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="ctrl-btn" id="btn-prev"><span class="material-icons">skip_previous</span></button>
+                <button class="ctrl-btn play-btn" id="btn-play-pause"><span class="material-icons">play_circle_filled</span></button>
+                <button class="ctrl-btn" id="btn-next"><span class="material-icons">skip_next</span></button>
+            </div>
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+        <div class="player-right">
+            <span class="material-icons volume-icon">volume_up</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+        </div>
+        <audio id="audio-elemento" src=""></audio>
+    </div>
+
+    <script type="module" src="mas-escuchadas.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

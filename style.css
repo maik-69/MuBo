@@ -1,0 +1,876 @@
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL E IDENTIDAD MUBO
+   ========================================================================== */
+:root {
+    /* Paleta Oficial MUBO */
+    --mubo-magenta: #ff48d0;
+    --mubo-cyan: #00ffce;
+    --mubo-amarillo: #ffe600;
+    --mubo-azul: #0000ff;
+    --mubo-negro: #000000;
+    --mubo-blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--mubo-negro);
+    color: var(--mubo-blanco);
+    font-family: 'Elms Sans Regular', system-ui, -apple-system, sans-serif;
+    font-size: 1.15rem;
+    padding-top: 120px;
+    padding-bottom: 110px; /* Para que el reproductor no tape el contenido del final */
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================================== */
+.mubo-contenido {
+    padding: 0 40px; /* Igual al padding de la navbar para alinear los bordes */
+    max-width: 1400px; /* Evita que en pantallas muy grandes se estire demasiado */
+    margin: 0 auto; /* Centra el contenedor en la pantalla */
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN SUPERIOR
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: var(--mubo-negro);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 3px solid var(--mubo-magenta);
+    z-index: 1000;
+}
+
+/* ==========================================================================
+   CAJAS DE TEXTO DINÁMICAS (TÍTULOS Y SUBTÍTULOS DE SECCIÓN)
+   ========================================================================== */
+.mubo-titulo {
+    font-family: 'Anton', sans-serif;
+    font-weight: normal; 
+    text-transform: uppercase;
+    display: inline-block; 
+    padding: 6px 16px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+h1.mubo-titulo { font-size: 2rem; }
+h2.mubo-titulo { font-size: 1.8rem; }
+
+/* ==========================================================================
+   CONTENEDOR DEL MOTOR DE BÚSQUEDA
+   ========================================================================== */
+.buscador-container {
+    display: flex;
+    width: 45%;
+    position: relative;
+}
+
+#buscador {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid var(--mubo-cyan);
+    border-right: none;
+    background-color: #111111;
+    color: var(--mubo-blanco);
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-weight: normal;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+#btn-buscar {
+    padding: 12px 24px;
+    border: 2px solid var(--mubo-cyan);
+    background-color: var(--mubo-cyan);
+    color: var(--mubo-negro);
+    cursor: pointer;
+    font-family: 'Elms Sans Regular', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#btn-buscar .material-icons {
+    font-size: 1.4rem;
+}
+
+/* CAJA DESPLEGABLE DE RESULTADOS */
+.resultados-desplegable {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #181818; 
+    border: 2px solid var(--mubo-cyan);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.8);
+    box-sizing: border-box;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.resultado-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid #222;
+}
+
+.resultado-item:hover {
+    background-color: #282828;
+    border-left: 3px solid var(--mubo-magenta);
+}
+
+.resultado-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.resultado-info h4 {
+    margin: 0;
+    color: var(--mubo-blanco);
+    font-size: 0.95rem;
+    font-family: 'Elms Sans Regular', sans-serif;
+}
+
+.resultado-info span {
+    color: var(--mubo-cyan);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.mensaje-buscador {
+    padding: 20px;
+    text-align: center;
+    color: #b3b3b3;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   ENLACE DE ACCESO AL PERFIL
+   ========================================================================== */
+.btn-perfil {
+    font-family: 'Anton', sans-serif;
+    font-weight: normal;
+    background-color: var(--mubo-amarillo);
+    color: var(--mubo-negro);
+    padding: 8px 25px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-perfil:hover {
+    background-color: var(--mubo-blanco);
+    box-shadow: 4px 4px 0px var(--mubo-magenta);
+}
+
+/* ==========================================================================
+   DISEÑO DE CONTENEDORES INTERNOS (DASHBOARD)
+   ========================================================================== */
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.top-seccion {
+    margin-bottom: 60px;
+}
+
+.contenedor-creativo {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+/* ==========================================================================
+   TARJETAS UNIFORMES (DASHBOARD)
+   ========================================================================== */
+.tarjeta-mubo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #111111;
+    border: 2px solid var(--mubo-cyan);
+    padding: 15px;
+    min-width: 180px;
+    max-width: 180px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.tarjeta-mubo:hover {
+    transform: scale(1.05);
+    border-color: var(--mubo-magenta);
+}
+
+.tarjeta-mubo img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.tarjeta-mubo h3 {
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-weight: normal;
+    color: var(--mubo-blanco);
+    font-size: 1.1rem;
+    margin: 0 0 5px 0;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tarjeta-mubo p {
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-weight: normal;
+    color: var(--mubo-amarillo);
+    font-size: 0.95rem;
+    margin: 0;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   REPRODUCTOR GLOBAL
+   ========================================================================== */
+.mubo-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 105px; 
+    background-color: #050505;
+    border-top: 3px solid var(--mubo-cyan);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+.player-left {
+    width: 30%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 180px;
+}
+
+.player-cover-container img {
+    width: 70px; 
+    height: 70px;
+    object-fit: cover;
+    border: 1px solid #333;
+    border-radius: 4px;
+}
+
+.player-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.player-text h4 {
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-weight: normal;
+    color: var(--mubo-blanco);
+    font-size: 1.2rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.player-text p {
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-weight: normal;
+    color: var(--mubo-amarillo);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.player-center {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 722px;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 25px; 
+    margin-bottom: 8px; 
+}
+
+.ctrl-btn {
+    background: none;
+    border: none;
+    color: var(--mubo-blanco);
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ctrl-btn .material-icons {
+    font-size: 2.2rem;
+}
+
+.ctrl-btn:hover {
+    color: var(--mubo-cyan);
+}
+
+.play-btn .material-icons {
+    font-size: 4rem; 
+    color: var(--mubo-magenta);
+}
+
+.play-btn:hover .material-icons {
+    color: var(--mubo-amarillo);
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   BARRA DE PROGRESO DEL REPRODUCTOR
+   ========================================================================== */
+.progress-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+#current-time, #total-time {
+    font-size: 0.75rem;
+    color: #a7a7a7;
+    min-width: 40px;
+    text-align: center;
+    font-family: 'Elms Sans Regular', sans-serif;
+}
+
+#progress-bar {
+    flex-grow: 1;
+    cursor: pointer;
+    -webkit-appearance: auto !important; 
+    appearance: auto !important;
+    accent-color: var(--mubo-cyan); 
+}
+
+.player-right {
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.volume-icon {
+    color: var(--mubo-blanco);
+    font-size: 1.5rem;
+}
+
+#volume-slider {
+    width: 100px;
+    cursor: pointer;
+    accent-color: var(--mubo-cyan);
+}
+
+/* ==========================================================================
+   EFECTO LÁMPARA DE LAVA
+   ========================================================================== */
+.lava-lamp-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--mubo-negro);
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    mix-blend-mode: screen; 
+    filter: blur(140px);
+    will-change: transform, border-radius, opacity;
+}
+
+.blob-cyan { width: 500px; height: 500px; background-color: var(--mubo-cyan); top: -10%; left: 5%; animation: lavaCyan 24s infinite ease-in-out; }
+.blob-rosa { width: 600px; height: 600px; background-color: var(--mubo-magenta); bottom: -15%; right: -5%; animation: lavaRosa 28s infinite ease-in-out; }
+.blob-azul { width: 450px; height: 450px; background-color: var(--mubo-azul); top: 30%; right: 20%; animation: lavaAzul 32s infinite ease-in-out; }
+.blob-amarillo { width: 550px; height: 550px; background-color: var(--mubo-amarillo); bottom: 10%; left: -10%; animation: lavaAmarillo 26s infinite ease-in-out; }
+
+@keyframes lavaCyan {
+    0% { transform: translate(0, 0) rotate(0deg) scale(0.9); border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; opacity: 0.15; }
+    35% { transform: translate(250px, 120px) rotate(110deg) scale(1.4); border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%; opacity: 0.55; }
+    70% { transform: translate(100px, 350px) rotate(230deg) scale(0.8); border-radius: 40% 60% 30% 70% / 40% 50% 50% 60%; opacity: 0.05; }
+    100% { transform: translate(0, 0) rotate(360deg) scale(0.9); border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; opacity: 0.15; }
+}
+@keyframes lavaRosa {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1.3); border-radius: 60% 40% 60% 40% / 40% 60% 40% 60%; opacity: 0.5; }
+    30% { transform: translate(-180px, -250px) rotate(-90deg) scale(0.7); border-radius: 40% 60% 40% 60% / 50% 40% 60% 50%; opacity: 0.1; }
+    65% { transform: translate(-300px, -50px) rotate(-190deg) scale(1.2); border-radius: 55% 45% 65% 35% / 35% 55% 45% 65%; opacity: 0.45; }
+    100% { transform: translate(0, 0) rotate(-360deg) scale(1.3); border-radius: 60% 40% 60% 40% / 40% 60% 40% 60%; opacity: 0.5; }
+}
+
+/* ==========================================================================
+   VISTAS DE LOGIN Y REGISTRO
+   ========================================================================== */
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: #050505;
+    padding: 30px 25px; 
+    border: 2px solid var(--mubo-blanco);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    box-shadow: 10px 10px 0px var(--mubo-cyan); 
+    transition: box-shadow 0.3s ease;
+}
+
+.auth-container:hover {
+    box-shadow: 15px 15px 0px var(--mubo-magenta);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px; 
+    border-bottom: 2px solid #222;
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #666;
+    font-family: 'Anton', sans-serif;
+    font-weight: normal;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 8px;
+    transition: 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--mubo-amarillo);
+    border-bottom: 3px solid var(--mubo-amarillo);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-family: 'Elms Sans Regular', sans-serif;
+    color: var(--mubo-blanco);
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    padding: 10px 15px; 
+    background-color: #111111;
+    border: 2px solid var(--mubo-azul);
+    color: var(--mubo-blanco);
+    font-family: 'Elms Sans Regular', sans-serif;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.btn-submit {
+    font-family: 'Anton', sans-serif;
+    font-weight: normal;
+    background-color: var(--mubo-cyan);
+    color: var(--mubo-negro);
+    padding: 12px;
+    border: none;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: 0.2s;
+}
+
+/* ==========================================================================
+   LOGOS MARQUESINA
+   ========================================================================== */
+.marquee-container {
+    width: 100vw;
+    overflow: hidden;
+    position: absolute;
+    left: 0;
+    z-index: 10;
+}
+
+.marquee-container.top { top: 20px; }
+.marquee-container.bottom { bottom: 20px; }
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    flex-shrink: 0;
+    animation: scrollMarquee 28s linear infinite;
+}
+
+.marquee-track.reverse {
+    animation: scrollMarqueeReverse 28s linear infinite;
+}
+
+.marquee-content {
+    display: flex;
+    gap: 25px;
+    flex-shrink: 0;
+    min-width: 100vw;
+    justify-content: space-around;
+}
+
+.m-item {
+    font-family: 'Anton', sans-serif;
+    font-weight: normal;
+    font-size: clamp(2.5rem, 5.5vw, 4.3rem); 
+    line-height: 1;
+    padding: 14px 28px;
+    margin: 0;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0px rgba(0,0,0,1);
+}
+
+.c1 { background-color: var(--mubo-azul); color: var(--mubo-magenta); }
+.c2 { background-color: var(--mubo-cyan); color: var(--mubo-azul); }
+.c3 { background-color: var(--mubo-azul); color: var(--mubo-amarillo); }
+.c4 { background-color: var(--mubo-cyan); color: var(--mubo-magenta); }
+.c5 { background-color: var(--mubo-magenta); color: var(--mubo-azul); }
+.c6 { background-color: var(--mubo-azul); color: var(--mubo-cyan); }
+.c7 { background-color: var(--mubo-amarillo); color: var(--mubo-azul); }
+
+@keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes scrollMarqueeReverse { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+/* ==========================================================================
+   CORTINA DE CARGA PERFIL
+   ========================================================================== */
+#perfil-pantalla-carga {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--mubo-negro);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#perfil-pantalla-carga.perfil-loader-oculto {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.perfil-loader-texto {
+    font-family: 'Elms Sans Regular', system-ui, sans-serif;
+    color: var(--mubo-blanco);
+    font-size: 1.2rem;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 35px;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   ESTRUCTURA DE LA CABECERA DEL PERFIL
+   ========================================================================== */
+.perfil-header-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #050505;
+    border: 2px solid var(--mubo-cyan);
+    box-shadow: 10px 10px 0px var(--mubo-azul);
+}
+
+.perfil-foto-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 200px;
+}
+
+#perfil-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%; 
+    border: 4px solid var(--mubo-amarillo);
+}
+
+.perfil-info-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#perfil-descripcion {
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-size: 1.1rem;
+    color: var(--mubo-blanco);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    white-space: pre-wrap; 
+}
+
+#input-descripcion {
+    width: 100%;
+    height: 120px;
+    background-color: #111111;
+    border: 2px solid var(--mubo-amarillo);
+    color: var(--mubo-blanco);
+    padding: 15px;
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-size: 1rem;
+    resize: none;
+    outline: none;
+}
+
+.btn-subir-foto {
+    cursor: pointer;
+    font-family: 'Anton', sans-serif;
+    font-weight: normal;
+    background-color: var(--mubo-azul);
+    color: var(--mubo-cyan);
+    padding: 8px 15px;
+    text-transform: uppercase;
+    font-size: 1rem;
+    transition: 0.2s;
+    border: 2px solid transparent;
+}
+
+/* ==========================================================================
+   VENTANA MODAL FLOTANTE
+   ========================================================================== */
+.modal-mubo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-contenido {
+    background-color: #121212;
+    border: 2px solid var(--mubo-cyan);
+    box-shadow: 0 0 20px var(--mubo-cyan);
+    border-radius: 12px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    color: white;
+    box-sizing: border-box;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    color: var(--mubo-magenta);
+    cursor: pointer;
+}
+
+.selector-tipo-subida {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    background: #1e1e1e;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: 'Elms Sans Regular', sans-serif;
+}
+
+.campo-form {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: 'Elms Sans Regular', sans-serif;
+}
+
+.campo-form input[type="text"] {
+    background: #222;
+    border: 1px solid #444;
+    padding: 10px;
+    color: white;
+    border-radius: 6px;
+    font-family: 'Elms Sans Regular', sans-serif;
+}
+
+/* ==========================================================================
+   GRID DE MÚSICA DE PERFIL (ESTILO SPOTIFY)
+   ========================================================================== */
+.musica-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.tarjeta-musica {
+    background: #181818;
+    padding: 15px;
+    border-radius: 8px;
+    transition: background 0.3s;
+    cursor: pointer;
+    text-align: center;
+}
+
+.tarjeta-musica:hover {
+    background: #282828;
+    border-bottom: 3px solid var(--mubo-cyan);
+}
+
+.tarjeta-musica img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.tarjeta-musica h4 {
+    margin: 10px 0 5px 0;
+    color: var(--mubo-blanco);
+    font-size: 1rem;
+    font-family: 'Elms Sans Regular', sans-serif; 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tarjeta-musica p {
+    margin: 0;
+    color: var(--mubo-cyan);
+    font-size: 0.75rem;
+    font-family: 'Elms Sans Regular', sans-serif;
+    text-transform: uppercase;
+}
+
+.mensaje-musica {
+    color: #aaa;
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: 'Elms Sans Regular', sans-serif;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   AJUSTES ESTÉTICOS - SECCIÓN DE LIKES EN HOME
+   ========================================================================== */
+#canciones-guardadas-container {
+    margin-bottom: 40px; 
+    min-height: 50px;
+}
+
+/* ==========================================================================
+   BOTONES VER TODAS (ESTILO PERFIL)
+   ========================================================================== */
+.btn-ver-todas {
+    font-family: 'Anton', sans-serif;
+    font-weight: normal;
+    background-color: var(--mubo-amarillo);
+    color: var(--mubo-negro);
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 1rem;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-ver-todas:hover {
+    background-color: var(--mubo-blanco);
+    box-shadow: 4px 4px 0px var(--mubo-magenta);
+}
+
+/* ==========================================================================
+   NUEVAS REGLAS DE CORRECCIÓN: CENTRADO DE SECCIÓN MÚSICA EN EL PERFIL
+   ========================================================================== */
+.perfil-musica {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 30px; 
+    box-sizing: border-box;
+}
+
+.perfil-container hr {
+    max-width: 1000px;
+    margin: 20px auto;
+    border: 0;
+    border-top: 1px solid #282828; 
+}

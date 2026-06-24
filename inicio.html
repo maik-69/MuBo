@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuBo - Plataforma de Música Boliviana</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Asegúrate de que el nombre aquí coincida con tu archivo CSS, ya sea style.css o style_5.css -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon1.png">
+</head>
+<body>
+
+    <div class="lava-lamp-fondo">
+        <div class="blob blob-cyan"></div>
+        <div class="blob blob-rosa"></div>
+        <div class="blob blob-azul"></div>
+        <div class="blob blob-amarillo"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1 class="mubo-titulo">MuBo</h1>
+        </div>
+        
+        <div class="buscador-container">
+            <input type="text" id="buscador" placeholder="Buscar canciones, artistas o álbumes bolivianos...">
+            <button id="btn-buscar">
+                <span class="material-icons">search</span>
+            </button>
+            
+            <div id="resultados-busqueda" class="resultados-desplegable oculto"></div>
+        </div>
+
+        <div class="perfil-menu">
+            <a href="perfil.html" class="btn-perfil">Mi Perfil</a>
+        </div>
+    </header>
+
+    <main class="mubo-contenido">
+        
+        <section class="seccion-musica">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 class="mubo-titulo" style="margin: 0;">Canciones guardadas</h2>
+                <button class="btn-ver-todas" id="header-tus-likes">Ver todas</button>
+            </div>
+            <div class="musica-grid" id="canciones-guardadas-container"></div>
+        </section>
+
+        <section class="seccion-musica" style="margin-bottom: 60px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 class="mubo-titulo" style="margin: 0;">Canciones más escuchadas</h2>
+                <button class="btn-ver-todas" id="header-mas-escuchadas">Ver todas</button>
+            </div>
+            <div class="musica-grid" id="mas-escuchadas-container"></div>
+        </section>
+
+        <section class="seccion-musica">
+            <h2 class="mubo-titulo">Artistas Más Seguidos</h2>
+            <div class="contenedor-creativo" id="top-artistas"></div>
+        </section>
+    </main>
+
+    <div class="mubo-player" id="mubo-player">
+        <div class="player-left">
+            <div class="player-cover-container">
+                <img src="https://via.placeholder.com/60/111111/00ffce?text=M" id="player-cover" alt="Portada">
+            </div>
+            <div class="player-text">
+                <h4 id="player-title">Selecciona una pista</h4>
+                <p id="player-artist">MuBo</p>
+            </div>
+            <button id="btn-like-player" style="background: none; border: none; color: var(--mubo-cyan); cursor: pointer; margin-left: 15px; display: flex; align-items: center;">
+                <span class="material-icons" id="icon-like-player">add</span>
+            </button>
+        </div>
+
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="ctrl-btn" id="btn-prev"><span class="material-icons">skip_previous</span></button>
+                <button class="ctrl-btn play-btn" id="btn-play-pause"><span class="material-icons">play_circle_filled</span></button>
+                <button class="ctrl-btn" id="btn-next"><span class="material-icons">skip_next</span></button>
+            </div>
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <span class="material-icons volume-icon">volume_up</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+        </div>
+        <audio id="audio-elemento" src=""></audio>
+    </div>
+
+    <script type="module" src="inicio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
